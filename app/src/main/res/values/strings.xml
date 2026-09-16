@@ -1,3 +1,32 @@
 <resources>
-    <string name="app_name">Dude, Where\'s My Car</string>
+    <string name="app_name">Dude, Where\'s My Car?</string>
+    <string name="status_car_saved">Car Saved</string>
+    <string name="action_center_car">Center on Car</string>
+    <string name="action_center_user">Center on My Location</string>
+    <string name="current_location_label">Current Location</string>
+    <string name="finding_gps">Finding GPS location…</string>
+    <string name="acquiring_gps">Acquiring GPS…</string>
+    <string name="add_parking_note_hint">+ Add parking note (floor/spot)</string>
+    <string name="note_prefix">Note: %1$s</string>
+    <string name="note_placeholder">e.g. 2nd Floor, Spot B12, near elevator</string>
+    <string name="btn_park_here">PARK HERE</string>
+    <string name="distance_to_car_label">DISTANCE TO CAR</string>
+    <string name="direction_to_car">Direction to car</string>
+    <string name="btn_navigate">Navigate</string>
+    <string name="btn_found_car">Found Car</string>
+    <string name="dialog_clear_title">Clear Saved Car?</string>
+    <string name="dialog_clear_message">Are you back at your car? This will remove the saved parking location.</string>
+    <string name="dialog_clear_confirm">Yes, I\'m Here!</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="permission_title">Location Access Needed</string>
+    <string name="permission_description">To pinpoint where you park and guide you back with live radar and maps, please enable location permissions.</string>
+    <string name="permission_button">Allow Location</string>
+    <string name="marker_your_location">Your Location</string>
+    <string name="marker_your_car">Your Car</string>
+    <string name="parked_just_now">Parked just now at %1$s</string>
+    <string name="parked_minutes_ago">Parked %1$d min ago at %2$s</string>
+    <string name="parked_hours_ago">Parked %1$dh %2$dm ago at %3$s</string>
+    <string name="walking_time_min">~%1$d min walk</string>
+    <string name="walking_time_hours">~%1$d h %2$d min walk</string>
+    <string name="no_map_app_found">No map application found on device</string>
 </resources>

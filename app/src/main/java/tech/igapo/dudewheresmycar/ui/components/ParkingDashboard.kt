@@ -1,14 +1,9 @@
 package tech.igapo.dudewheresmycar.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -32,7 +27,6 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.LocalParking
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.NearMe
@@ -43,12 +37,9 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -69,11 +60,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import tech.igapo.dudewheresmycar.R
 import tech.igapo.dudewheresmycar.data.model.ParkedLocation
 import tech.igapo.dudewheresmycar.ui.GuidanceState
 
@@ -115,7 +108,7 @@ fun TopOverlayBar(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (isParked) "Car Saved" else "Dude, Where's My Car?",
+                    text = if (isParked) stringResource(R.string.status_car_saved) else stringResource(R.string.app_name),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -135,7 +128,7 @@ fun TopOverlayBar(
                 ) {
                     Icon(
                         imageVector = Icons.Default.DirectionsCar,
-                        contentDescription = "Center on Car",
+                        contentDescription = stringResource(R.string.action_center_car),
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -151,7 +144,7 @@ fun TopOverlayBar(
             ) {
                 Icon(
                     imageVector = Icons.Default.MyLocation,
-                    contentDescription = "Center on My Location",
+                    contentDescription = stringResource(R.string.action_center_user),
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -217,12 +210,12 @@ fun UnparkedPromptCard(
 
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Current Location",
+                        text = stringResource(R.string.current_location_label),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        text = currentAddress ?: if (isLocating) "Finding GPS location..." else "Acquiring GPS...",
+                        text = currentAddress ?: if (isLocating) stringResource(R.string.finding_gps) else stringResource(R.string.acquiring_gps),
                         style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
@@ -238,7 +231,7 @@ fun UnparkedPromptCard(
                 OutlinedTextField(
                     value = note,
                     onValueChange = { note = it },
-                    placeholder = { Text("e.g. 2nd Floor, Spot B12, near elevator") },
+                    placeholder = { Text(stringResource(R.string.note_placeholder)) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = 12.dp),
@@ -264,7 +257,7 @@ fun UnparkedPromptCard(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (note.isBlank()) "+ Add parking note (floor/spot)" else "Note: $note",
+                        text = if (note.isBlank()) stringResource(R.string.add_parking_note_hint) else stringResource(R.string.note_prefix, note),
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
@@ -292,7 +285,7 @@ fun UnparkedPromptCard(
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "PARK HERE",
+                    text = stringResource(R.string.btn_park_here),
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.sp
@@ -356,7 +349,7 @@ fun ParkedGuidanceCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "DISTANCE TO CAR",
+                            text = stringResource(R.string.distance_to_car_label),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 letterSpacing = 1.2.sp
@@ -410,7 +403,7 @@ fun ParkedGuidanceCard(
                         )
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        // Background compass tick marks or icon
+                        // Background compass tick marks
                         Icon(
                             imageVector = Icons.Default.Explore,
                             contentDescription = null,
@@ -421,7 +414,7 @@ fun ParkedGuidanceCard(
                         // Directional pointer rotating relative to car
                         Icon(
                             imageVector = Icons.Default.Navigation,
-                            contentDescription = "Direction to car",
+                            contentDescription = stringResource(R.string.direction_to_car),
                             tint = Color(0xFFFF3B30),
                             modifier = Modifier
                                 .size(36.dp)
@@ -524,7 +517,7 @@ fun ParkedGuidanceCard(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Navigate",
+                        text = stringResource(R.string.btn_navigate),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = Color.White
                     )
@@ -546,7 +539,7 @@ fun ParkedGuidanceCard(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "Found Car",
+                        text = stringResource(R.string.btn_found_car),
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
                     )
                 }
@@ -560,12 +553,12 @@ fun ParkedGuidanceCard(
             onDismissRequest = { showConfirmDialog = false },
             title = {
                 Text(
-                    text = "Clear Saved Car?",
+                    text = stringResource(R.string.dialog_clear_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                 )
             },
             text = {
-                Text("Are you back at your car? This will remove the saved parking location.")
+                Text(stringResource(R.string.dialog_clear_message))
             },
             confirmButton = {
                 Button(
@@ -577,12 +570,12 @@ fun ParkedGuidanceCard(
                         containerColor = Color(0xFF10B981)
                     )
                 ) {
-                    Text("Yes, I'm Here!")
+                    Text(stringResource(R.string.dialog_clear_confirm))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showConfirmDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.dialog_cancel))
                 }
             }
         )
@@ -626,14 +619,14 @@ fun PermissionCard(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Location Access Needed",
+                text = stringResource(R.string.permission_title),
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "To pinpoint where you park and guide you back with live radar and maps, please enable location permissions.",
+                text = stringResource(R.string.permission_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -648,7 +641,7 @@ fun PermissionCard(
                 shape = RoundedCornerShape(16.dp)
             ) {
                 Text(
-                    text = "Allow Location",
+                    text = stringResource(R.string.permission_button),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
                 )
             }

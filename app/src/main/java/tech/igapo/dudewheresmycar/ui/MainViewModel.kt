@@ -70,7 +70,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             GuidanceState(
                 distanceMeters = dist,
                 formattedDistance = LocationHelper.formatDistance(dist),
-                walkingTime = LocationHelper.formatWalkingTime(dist),
+                walkingTime = LocationHelper.formatWalkingTime(getApplication(), dist),
                 bearingToCar = bearing,
                 relativeBearing = relativeBearing
             )
@@ -158,7 +158,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 context.startActivity(fallbackIntent)
             } catch (ex: Exception) {
-                Toast.makeText(context, "No map application found on device", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    context,
+                    context.getString(tech.igapo.dudewheresmycar.R.string.no_map_app_found),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }
@@ -167,14 +171,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val timeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
         val formattedTime = timeFormat.format(Date(timestamp))
         val elapsedMinutes = ((System.currentTimeMillis() - timestamp) / 60000).coerceAtLeast(0)
+        val context = getApplication<Application>()
 
         return when {
-            elapsedMinutes < 1 -> "Parked just now at $formattedTime"
-            elapsedMinutes < 60 -> "Parked $elapsedMinutes min ago at $formattedTime"
+            elapsedMinutes < 1 -> context.getString(tech.igapo.dudewheresmycar.R.string.parked_just_now, formattedTime)
+            elapsedMinutes < 60 -> context.getString(tech.igapo.dudewheresmycar.R.string.parked_minutes_ago, elapsedMinutes, formattedTime)
             else -> {
                 val hours = elapsedMinutes / 60
                 val mins = elapsedMinutes % 60
-                "Parked ${hours}h ${mins}m ago at $formattedTime"
+                context.getString(tech.igapo.dudewheresmycar.R.string.parked_hours_ago, hours, mins, formattedTime)
             }
         }
     }

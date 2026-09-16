@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Cadê Meu Carro?</string>
+    <string name="status_car_saved">Carro Salvo</string>
+    <string name="action_center_car">Centralizar no carro</string>
+    <string name="action_center_user">Centralizar na minha localização</string>
+    <string name="current_location_label">Localização atual</string>
+    <string name="finding_gps">Localizando GPS…</string>
+    <string name="acquiring_gps">Obtendo sinal GPS…</string>
+    <string name="add_parking_note_hint">+ Adicionar nota (vaga/andar)</string>
+    <string name="note_prefix">Nota: %1$s</string>
+    <string name="note_placeholder">ex: 2º andar, vaga B12, perto do elevador</string>
+    <string name="btn_park_here">ESTACIONAR AQUI</string>
+    <string name="distance_to_car_label">DISTÂNCIA ATÉ O CARRO</string>
+    <string name="direction_to_car">Direção até o carro</string>
+    <string name="btn_navigate">Navegar</string>
+    <string name="btn_found_car">Achei o Carro</string>
+    <string name="dialog_clear_title">Limpar Carro Salvo?</string>
+    <string name="dialog_clear_message">Você já está no seu carro? Isso removerá a localização salva do estacionamento.</string>
+    <string name="dialog_clear_confirm">Sim, Cheguei!</string>
+    <string name="dialog_cancel">Cancelar</string>
+    <string name="permission_title">Acesso à Localização Necessário</string>
+    <string name="permission_description">Para registrar onde você estacionou e guiá-lo de volta com radar e mapa em tempo real, permita o acesso à localização.</string>
+    <string name="permission_button">Permitir Localização</string>
+    <string name="marker_your_location">Sua Localização</string>
+    <string name="marker_your_car">Seu Carro</string>
+    <string name="parked_just_now">Estacionado agora às %1$s</string>
+    <string name="parked_minutes_ago">Estacionado há %1$d min às %2$s</string>
+    <string name="parked_hours_ago">Estacionado há %1$dh %2$dm às %3$s</string>
+    <string name="walking_time_min">~%1$d min a pé</string>
+    <string name="walking_time_hours">~%1$d h %2$d min a pé</string>
+    <string name="no_map_app_found">Nenhum aplicativo de mapas encontrado no dispositivo</string>
+</resources>

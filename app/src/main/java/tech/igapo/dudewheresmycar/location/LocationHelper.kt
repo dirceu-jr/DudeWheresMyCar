@@ -190,12 +190,20 @@ class LocationHelper(private val context: Context) : SensorEventListener {
         }
 
         fun formatWalkingTime(meters: Float): String {
-            // Average walking speed ~ 4.5 km/h = 75 m/min
             val minutes = (meters / 75f).toInt().coerceAtLeast(1)
             return if (minutes < 60) {
                 "~$minutes min walk"
             } else {
                 "~${minutes / 60} h ${minutes % 60} min walk"
+            }
+        }
+
+        fun formatWalkingTime(context: Context, meters: Float): String {
+            val minutes = (meters / 75f).toInt().coerceAtLeast(1)
+            return if (minutes < 60) {
+                context.getString(tech.igapo.dudewheresmycar.R.string.walking_time_min, minutes)
+            } else {
+                context.getString(tech.igapo.dudewheresmycar.R.string.walking_time_hours, minutes / 60, minutes % 60)
             }
         }
     }

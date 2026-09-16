@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">¿Dónde está mi coche?</string>
+    <string name="status_car_saved">Coche Guardado</string>
+    <string name="action_center_car">Centrar en el coche</string>
+    <string name="action_center_user">Centrar en mi ubicación</string>
+    <string name="current_location_label">Ubicación actual</string>
+    <string name="finding_gps">Buscando ubicación GPS…</string>
+    <string name="acquiring_gps">Obteniendo señal GPS…</string>
+    <string name="add_parking_note_hint">+ Añadir nota (piso/plaza)</string>
+    <string name="note_prefix">Nota: %1$s</string>
+    <string name="note_placeholder">ej. 2º piso, plaza B12, cerca del ascensor</string>
+    <string name="btn_park_here">APARCAR AQUÍ</string>
+    <string name="distance_to_car_label">DISTANCIA AL COCHE</string>
+    <string name="direction_to_car">Dirección al coche</string>
+    <string name="btn_navigate">Navegar</string>
+    <string name="btn_found_car">Encontré mi coche</string>
+    <string name="dialog_clear_title">¿Eliminar coche guardado?</string>
+    <string name="dialog_clear_message">¿Estás de vuelta en tu coche? Esto eliminará la ubicación de aparcamiento guardada.</string>
+    <string name="dialog_clear_confirm">¡Sí, estoy aquí!</string>
+    <string name="dialog_cancel">Cancelar</string>
+    <string name="permission_title">Se necesita acceso a la ubicación</string>
+    <string name="permission_description">Para localizar dónde aparcas y guiarte con radar y mapas en vivo, por favor permite los permisos de ubicación.</string>
+    <string name="permission_button">Permitir ubicación</string>
+    <string name="marker_your_location">Tu ubicación</string>
+    <string name="marker_your_car">Tu coche</string>
+    <string name="parked_just_now">Aparcado justo ahora a las %1$s</string>
+    <string name="parked_minutes_ago">Aparcado hace %1$d min a las %2$s</string>
+    <string name="parked_hours_ago">Aparcado hace %1$dh %2$dm a las %3$s</string>
+    <string name="walking_time_min">~%1$d min a pie</string>
+    <string name="walking_time_hours">~%1$d h %2$d min a pie</string>
+    <string name="no_map_app_found">No se encontró ninguna aplicación de mapas en el dispositivo</string>
+</resources>

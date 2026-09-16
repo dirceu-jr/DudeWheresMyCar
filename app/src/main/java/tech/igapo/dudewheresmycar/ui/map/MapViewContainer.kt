@@ -133,7 +133,7 @@ fun MapViewContainer(
             if (currentLocation != null) {
                 val userMarker = Marker(map).apply {
                     position = GeoPoint(currentLocation.latitude, currentLocation.longitude)
-                    title = "Your Location"
+                    title = context.getString(R.string.marker_your_location)
                     icon = getMarkerDrawable(context, R.drawable.ic_user_marker)
                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
                 }
@@ -144,7 +144,7 @@ fun MapViewContainer(
             if (parkedLocation != null) {
                 val carMarker = Marker(map).apply {
                     position = GeoPoint(parkedLocation.latitude, parkedLocation.longitude)
-                    title = "Your Car"
+                    title = context.getString(R.string.marker_your_car)
                     subDescription = parkedLocation.note ?: parkedLocation.address
                     icon = getMarkerDrawable(context, R.drawable.ic_car_marker)
                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
