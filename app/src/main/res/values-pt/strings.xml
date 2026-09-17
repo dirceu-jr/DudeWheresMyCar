@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Cadê Meu Carro?</string>
+    <string name="app_name">Cara, Cadê Meu Carro?</string>
     <string name="status_car_saved">Carro Salvo</string>
     <string name="action_center_car">Centralizar no carro</string>
     <string name="action_center_user">Centralizar na minha localização</string>
